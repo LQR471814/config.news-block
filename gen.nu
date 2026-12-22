@@ -13,5 +13,6 @@ open news_domains.csv
 open news_domains.csv
 | get domain
 | each {|it| $"*.($it)" }
+| sort
 | str join "\n"
 | save -f leechblock_ng.txt
