@@ -16,3 +16,10 @@ open news_domains.csv
 | sort
 | str join "\n"
 | save -f leechblock_ng.txt
+
+open news_domains.csv
+| get domain
+| each {|it| $"\$discard;site=($it)" }
+| sort
+| str join "\n"
+| save -f no_news.goggle
